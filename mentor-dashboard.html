@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MentorOS — Mentor Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f2f2f7;
+  --glass:rgba(255,255,255,0.75);
+  --gs:rgba(255,255,255,0.92);
+  --gb:rgba(255,255,255,0.98);
+  --border:rgba(0,0,0,0.07);
+  --border2:rgba(0,0,0,0.13);
+  --ssm:0 1px 3px rgba(0,0,0,0.04),0 4px 16px rgba(0,0,0,0.05);
+  --smd:0 4px 24px rgba(0,0,0,0.09),0 1px 4px rgba(0,0,0,0.04);
+  --slg:0 16px 64px rgba(0,0,0,0.13),0 4px 16px rgba(0,0,0,0.06);
+  --sxl:0 32px 96px rgba(0,0,0,0.18),0 8px 32px rgba(0,0,0,0.08);
+  --bl:#0071e3;--blb:rgba(0,113,227,0.09);--blg:rgba(0,113,227,0.18);
+  --tl:#00b37a;--tlb:rgba(0,179,122,0.09);
+  --am:#f59e0b;--amb:rgba(245,158,11,0.09);
+  --rd:#ff3b30;--rdb:rgba(255,59,48,0.09);
+  --pu:#7c3aed;--pub:rgba(124,58,237,0.09);
+  --t:#0a0a0f;--t2:#4a4a55;--t3:#9999aa;--t4:#c4c4cc;
+  --sw:240px;
+  --fn:'Geist',system-ui,sans-serif;
+  --sf:'Instrument Serif',Georgia,serif;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --spring:cubic-bezier(0.34,1.56,0.64,1);
+  --snappy:cubic-bezier(0.2,0,0,1);
+  --r:18px;--rsm:11px;--rxs:7px;
+}
+html,body{height:100%;}
+body{font-family:var(--fn);background:var(--bg);color:var(--t);display:flex;-webkit-font-smoothing:antialiased;overflow:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 70% 55% at 10% 0%,rgba(0,113,227,0.055) 0%,transparent 60%),radial-gradient(ellipse 55% 50% at 90% 100%,rgba(0,179,122,0.05) 0%,transparent 60%);pointer-events:none;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sw);flex-shrink:0;background:var(--glass);backdrop-filter:saturate(180%) blur(28px);-webkit-backdrop-filter:saturate(180%) blur(28px);border-right:1px solid var(--gb);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:200;box-shadow:2px 0 32px rgba(0,0,0,0.04);animation:sideIn .5s var(--ease) both;}
+@keyframes sideIn{from{transform:translateX(-18px);opacity:0}to{transform:translateX(0);opacity:1}}
+.logo-area{padding:26px 20px 22px;border-bottom:1px solid var(--border);}
+.logo-row{display:flex;align-items:center;gap:11px;}
+.logo-gem{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#0071e3,#42a5f5);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 16px rgba(0,113,227,0.32),inset 0 1px 0 rgba(255,255,255,0.28);position:relative;overflow:hidden;flex-shrink:0;}
+.logo-gem::after{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(rgba(255,255,255,0.2),transparent);border-radius:12px 12px 0 0;}
+.logo-name{font-size:14px;font-weight:700;letter-spacing:-.02em;}
+.logo-sub{font-size:11px;color:var(--t3);margin-top:1px;}
+.mentor-id{margin:14px 12px 2px;padding:14px 13px;background:linear-gradient(135deg,rgba(0,113,227,0.07),rgba(0,179,122,0.05));border:1px solid rgba(0,113,227,0.14);border-radius:var(--rsm);}
+.mid-name{font-size:14.5px;font-weight:700;letter-spacing:-.02em;}
+.mid-meta{font-size:11.5px;color:var(--t2);margin-top:3px;}
+.mid-chips{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap;}
+.chip-sm{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.02em;}
+.nav-sec{padding:6px 12px 0;}
+.nav-h{font-size:10px;font-weight:600;color:var(--t4);padding:12px 10px 5px;text-transform:uppercase;letter-spacing:.08em;}
+.ni{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--rsm);font-size:13.5px;font-weight:500;color:var(--t2);cursor:pointer;transition:all .18s var(--ease);user-select:none;position:relative;margin-bottom:1px;}
+.ni:hover{background:rgba(0,0,0,0.05);color:var(--t);transform:translateX(2px);}
+.ni.active{background:var(--blb);color:var(--bl);}
+.ni.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:60%;background:var(--bl);border-radius:0 2px 2px 0;}
+.ni-icon{font-size:15px;width:20px;text-align:center;transition:transform .2s var(--spring);}
+.ni:hover .ni-icon{transform:scale(1.15);}
+.ni-badge{margin-left:auto;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,.4)}50%{box-shadow:0 0 0 4px rgba(255,59,48,0)}}
+.sid-foot{margin-top:auto;padding:16px 20px;border-top:1px solid var(--border);}
+.prof-card{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(0,0,0,0.03);border:1px solid var(--border);border-radius:var(--rsm);cursor:pointer;transition:background .18s;}
+.prof-card:hover{background:rgba(0,0,0,0.06);}
+.p-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0071e3,#00b37a);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(0,113,227,0.3);}
+.p-nm{font-size:13px;font-weight:600;}
+.p-rl{font-size:10.5px;color:var(--t3);margin-top:1px;}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sw);flex:1;overflow-y:auto;overflow-x:hidden;height:100vh;position:relative;z-index:1;}
+.page{display:none;padding:32px 32px 60px;animation:fadeUp .4s var(--ease) both;min-height:100vh;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── TOPBAR ── */
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;}
+.pg-title{font-family:var(--sf);font-size:28px;letter-spacing:-.01em;line-height:1.15;}
+.pg-title em{font-style:italic;color:var(--bl);}
+.pg-sub{font-size:13.5px;color:var(--t2);margin-top:4px;}
+.topbar-r{display:flex;align-items:center;gap:9px;padding-top:4px;}
+.pill{display:flex;align-items:center;gap:7px;background:var(--gs);border:1px solid var(--gb);border-radius:40px;padding:8px 15px;font-size:12.5px;font-weight:500;color:var(--t2);cursor:pointer;box-shadow:var(--ssm);transition:all .2s var(--ease);font-family:var(--fn);}
+.pill:hover{background:#fff;box-shadow:var(--smd);transform:translateY(-1px);}
+.pill:active{transform:scale(0.98);}
+.icon-pill{width:38px;height:38px;background:var(--gs);border:1px solid var(--gb);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;box-shadow:var(--ssm);transition:all .2s var(--ease);position:relative;}
+.icon-pill:hover{background:#fff;box-shadow:var(--smd);transform:scale(1.06);}
+.ndot{position:absolute;top:4px;right:4px;width:9px;height:9px;background:var(--rd);border-radius:50%;border:2px solid var(--bg);animation:pulse 2s infinite;}
+
+/* ── CARD ── */
+.card{background:var(--gs);border:1px solid var(--gb);border-radius:var(--r);padding:22px;box-shadow:var(--ssm);backdrop-filter:blur(20px);position:relative;overflow:hidden;transition:box-shadow .25s var(--ease);}
+.card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.9),transparent);}
+.card:hover{box-shadow:var(--smd);}
+.ch{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;}
+.ct{font-size:15px;font-weight:700;letter-spacing:-.02em;}
+.cs{font-size:12px;color:var(--t3);margin-top:2px;}
+.cbtn{font-size:13px;font-weight:500;color:var(--bl);background:none;border:none;cursor:pointer;transition:opacity .15s;letter-spacing:-.01em;white-space:nowrap;font-family:var(--fn);}
+.cbtn:hover{opacity:.65;}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px;}
+.sc{background:var(--gs);border:1px solid var(--gb);border-radius:var(--r);padding:20px;box-shadow:var(--ssm);backdrop-filter:blur(20px);position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease);cursor:default;}
+.sc:hover{transform:translateY(-2px);box-shadow:var(--smd);}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.85),transparent);}
+.sc-glow{position:absolute;top:-30px;right:-30px;width:90px;height:90px;border-radius:50%;opacity:.4;pointer-events:none;filter:blur(26px);}
+.sc-icon{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;position:relative;z-index:1;}
+.sc-num{font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1;position:relative;z-index:1;}
+.sc-lbl{font-size:12px;color:var(--t2);font-weight:500;margin-top:3px;position:relative;z-index:1;}
+.sc-delta{font-size:11.5px;margin-top:9px;font-weight:600;position:relative;z-index:1;}
+.up{color:var(--tl)}.dn{color:var(--rd)}.nt{color:var(--t3)}
+
+/* ── LAYOUT ── */
+.g2{display:grid;grid-template-columns:1fr 320px;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.col{display:flex;flex-direction:column;gap:16px;}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10.5px;font-weight:600;color:var(--t3);text-align:left;padding:0 12px 12px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);}
+.tbl td{padding:12px 12px;border-bottom:1px solid rgba(0,0,0,0.04);font-size:13.5px;vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tbody tr{cursor:pointer;transition:background .15s var(--ease);}
+.tbl tbody tr:hover td{background:rgba(0,113,227,0.035);}
+.tn{font-weight:600;font-size:13.5px;}
+.tb{font-size:11px;color:var(--t3);margin-top:2px;}
+.tscore{font-weight:700;font-size:14px;letter-spacing:-.02em;}
+.prog-wrap{width:68px;height:5px;background:rgba(0,0,0,0.07);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:3px;}
+.chip{font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;letter-spacing:.01em;}
+.c-ok{background:rgba(0,179,122,.1);color:#008a5a;}
+.c-warn{background:rgba(245,158,11,.1);color:#b57d0c;}
+.c-alert{background:rgba(255,59,48,.1);color:#cc2a20;}
+
+/* ── ALERT ITEMS ── */
+.alert-item{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,0.05);transition:all .18s;cursor:default;}
+.alert-item:last-child{border-bottom:none;}
+.alert-item:hover{padding-left:4px;}
+.a-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.a-dot.r{background:var(--rd);box-shadow:0 0 8px rgba(255,59,48,.5);}
+.a-dot.a{background:var(--am);}
+.a-dot.t{background:var(--tl);}
+.a-body{font-size:13px;color:var(--t2);line-height:1.55;}
+.a-who{font-weight:600;color:var(--t);}
+.a-when{font-size:11px;color:var(--t4);margin-top:3px;}
+
+/* ── SESSION ITEMS ── */
+.sess-item{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.05);transition:all .2s var(--ease);}
+.sess-item:last-child{border-bottom:none;}
+.sess-item:hover{padding-left:3px;}
+.s-time{font-size:12px;color:var(--t3);font-weight:600;min-width:52px;}
+.s-bar{width:3px;height:34px;border-radius:3px;flex-shrink:0;}
+.s-nm{font-size:13.5px;font-weight:700;}
+.s-tp{font-size:11.5px;color:var(--t2);margin-top:2px;}
+.join-btn{margin-left:auto;background:var(--bl);color:#fff;border:none;border-radius:40px;font-size:12.5px;font-weight:600;padding:7px 16px;cursor:pointer;font-family:var(--fn);box-shadow:0 4px 14px rgba(0,113,227,.3);transition:all .2s var(--spring);}
+.join-btn:hover{background:#0077f0;transform:scale(1.06) translateY(-1px);box-shadow:0 6px 20px rgba(0,113,227,.45);}
+.join-btn:active{transform:scale(0.97);}
+.past-btn{padding:7px 14px;border-radius:40px;background:rgba(0,0,0,0.05);color:var(--t3);border:none;font-size:12px;font-weight:600;font-family:var(--fn);cursor:pointer;margin-left:auto;}
+.past-btn:hover{background:rgba(0,0,0,0.09);}
+
+/* ── BAR CHART ── */
+.bchart{display:flex;align-items:flex-end;gap:8px;height:72px;}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.bcb{width:100%;border-radius:5px 5px 0 0;transition:opacity .2s;cursor:pointer;}
+.bcb:hover{opacity:.72;}
+.bcl{font-size:10px;color:var(--t3);font-weight:500;}
+
+/* ── SKILL BARS ── */
+.sk-row{display:flex;align-items:center;gap:12px;margin-bottom:11px;}
+.sk-name{font-size:12.5px;font-weight:500;color:var(--t2);min-width:110px;}
+.sk-track{flex:1;height:6px;background:rgba(0,0,0,0.07);border-radius:4px;overflow:hidden;}
+.sk-fill{height:100%;border-radius:4px;}
+.sk-pct{font-size:11.5px;font-weight:700;color:var(--t3);min-width:32px;text-align:right;}
+
+/* ── MENTEE DETAIL ── */
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.05);}
+.detail-row:last-child{border-bottom:none;}
+.dk{font-size:13px;color:var(--t2);}
+.dv{font-size:13px;font-weight:700;max-width:55%;text-align:right;}
+
+/* ── SESSIONS PAGE ── */
+.sess-card{background:var(--gs);border:1px solid var(--gb);border-radius:var(--r);padding:20px;box-shadow:var(--ssm);display:flex;align-items:center;gap:16px;transition:all .22s var(--ease);margin-bottom:12px;position:relative;overflow:hidden;}
+.sess-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.9),transparent);}
+.sess-card:hover{transform:translateX(3px);box-shadow:var(--smd);}
+.sess-date-box{width:52px;height:52px;border-radius:var(--rsm);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+.sdb-day{font-size:20px;font-weight:700;line-height:1;}
+.sdb-mon{font-size:10px;font-weight:600;text-transform:uppercase;}
+.sess-sbar{width:3px;height:44px;border-radius:3px;flex-shrink:0;}
+.sess-info{flex:1;}
+.sess-title{font-size:14px;font-weight:700;}
+.sess-meta{font-size:12px;color:var(--t2);margin-top:3px;}
+.sess-type{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-top:6px;display:inline-block;}
+
+/* ── ANALYTICS PAGE ── */
+.ana-hero{background:linear-gradient(135deg,rgba(0,113,227,0.07),rgba(0,179,122,0.05));border:1px solid rgba(0,113,227,0.13);border-radius:var(--r);padding:24px;margin-bottom:18px;}
+.ana-grid{display:flex;gap:24px;flex-wrap:wrap;}
+.ana-stat{text-align:center;}
+.ana-num{font-family:var(--sf);font-size:42px;letter-spacing:-.03em;line-height:1;}
+.ana-lbl{font-size:12px;color:var(--t2);margin-top:3px;}
+
+/* ── MESSAGES ── */
+.msg-layout{display:grid;grid-template-columns:280px 1fr;gap:0;height:calc(100vh - 160px);border-radius:var(--r);overflow:hidden;box-shadow:var(--ssm);border:1px solid var(--gb);}
+.msg-list{background:var(--gs);border-right:1px solid var(--border);overflow-y:auto;}
+.msg-list-head{padding:18px 16px 12px;border-bottom:1px solid var(--border);font-size:14px;font-weight:700;}
+.msg-item{display:flex;gap:11px;padding:13px 16px;cursor:pointer;transition:background .15s;border-bottom:1px solid rgba(0,0,0,0.04);}
+.msg-item:hover{background:rgba(0,0,0,0.04);}
+.msg-item.active{background:var(--blb);}
+.mi-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.mi-name{font-size:13.5px;font-weight:600;}
+.mi-prev{font-size:12px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:155px;}
+.mi-time{font-size:10.5px;color:var(--t4);margin-left:auto;flex-shrink:0;}
+.mi-unread{width:8px;height:8px;border-radius:50%;background:var(--bl);margin-top:4px;flex-shrink:0;}
+.msg-chat{display:flex;flex-direction:column;background:#fff;}
+.chat-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.chat-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;}
+.chat-name{font-size:14px;font-weight:700;}
+.chat-status{font-size:11.5px;color:var(--tl);font-weight:500;}
+.chat-body{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;}
+.bubble{max-width:72%;padding:11px 15px;border-radius:18px;font-size:13.5px;line-height:1.55;}
+.bubble.them{background:rgba(0,0,0,0.06);color:var(--t);border-radius:18px 18px 18px 4px;align-self:flex-start;}
+.bubble.me{background:var(--bl);color:#fff;border-radius:18px 18px 4px 18px;align-self:flex-end;}
+.bubble-time{font-size:10.5px;color:var(--t4);margin-top:4px;text-align:center;}
+.chat-input-row{padding:16px 20px;border-top:1px solid var(--border);display:flex;gap:10px;}
+.chat-inp{flex:1;padding:11px 16px;border:1.5px solid var(--border);border-radius:40px;font-size:14px;font-family:var(--fn);outline:none;transition:border-color .2s,box-shadow .2s;background:var(--bg);}
+.chat-inp:focus{border-color:var(--bl);box-shadow:0 0 0 3px rgba(0,113,227,0.1);}
+.send-btn{width:42px;height:42px;border-radius:50%;background:var(--bl);border:none;color:#fff;font-size:18px;cursor:pointer;flex-shrink:0;transition:all .2s var(--spring);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(0,113,227,.3);}
+.send-btn:hover{transform:scale(1.1);box-shadow:0 5px 18px rgba(0,113,227,.45);}
+
+/* ── SETTINGS ── */
+.settings-title{font-size:13px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:var(--gs);border:1px solid var(--gb);border-radius:var(--rsm);margin-bottom:8px;box-shadow:var(--ssm);transition:background .15s;}
+.setting-row:hover{background:#fff;}
+.sr-left{display:flex;align-items:center;gap:13px;}
+.sr-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.sr-label{font-size:13.5px;font-weight:600;}
+.sr-sub{font-size:11.5px;color:var(--t3);margin-top:1px;}
+.toggle{width:44px;height:26px;border-radius:13px;background:rgba(0,0,0,0.15);position:relative;cursor:pointer;transition:background .25s var(--ease);flex-shrink:0;}
+.toggle.on{background:var(--bl);}
+.toggle::after{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .25s var(--spring);box-shadow:0 1px 4px rgba(0,0,0,0.2);}
+.toggle.on::after{transform:translateX(18px);}
+.sr-select{padding:7px 12px;border-radius:var(--rxs);border:1.5px solid var(--border);font-size:13px;font-family:var(--fn);color:var(--t);background:var(--bg);outline:none;cursor:pointer;}
+.sr-select:focus{border-color:var(--bl);}
+
+/* ── ACTION BUTTONS ── */
+.act-btn{width:100%;padding:12px 17px;border-radius:var(--rsm);cursor:pointer;font-size:13.5px;font-weight:500;font-family:var(--fn);text-align:left;display:flex;align-items:center;gap:10px;transition:all .22s var(--ease);letter-spacing:-.01em;position:relative;border:1px solid var(--border);}
+.act-btn::after{content:'›';position:absolute;right:17px;font-size:18px;opacity:0;transform:translateX(-4px);transition:all .2s var(--ease);}
+.act-btn:hover::after{opacity:1;transform:translateX(0);}
+.act-btn:hover{transform:translateX(3px);padding-right:36px;}
+.act-btn:active{transform:scale(0.98);}
+.act-p{background:linear-gradient(135deg,#0071e3,#42a5f5);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(0,113,227,.28);}
+.act-p:hover{box-shadow:0 6px 22px rgba(0,113,227,.4);}
+.act-s{background:#fff;color:var(--t);}
+.act-g{background:rgba(0,0,0,0.04);color:var(--t2);border-color:transparent;}
+.act-g:hover{background:rgba(0,0,0,0.07);}
+
+/* ── MODAL ── */
+.m-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .28s var(--ease);}
+.m-overlay.open{opacity:1;pointer-events:all;}
+.m-box{background:rgba(255,255,255,0.96);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.9);border-radius:24px;padding:30px;width:490px;max-width:94vw;box-shadow:var(--sxl);transform:scale(0.91) translateY(22px);transition:transform .38s var(--spring);position:relative;}
+.m-overlay.open .m-box{transform:scale(1) translateY(0);}
+.m-title{font-size:19px;font-weight:700;letter-spacing:-.03em;margin-bottom:5px;}
+.m-sub{font-size:13px;color:var(--t2);margin-bottom:22px;line-height:1.5;}
+.m-close{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.06);border:none;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .18s;color:var(--t2);}
+.m-close:hover{background:rgba(0,0,0,0.12);transform:scale(1.1);}
+.m-row{margin-bottom:15px;}
+.m-lbl{font-size:11px;font-weight:600;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em;}
+.m-inp,.m-sel,.m-ta{width:100%;padding:11px 14px;border:1.5px solid rgba(0,0,0,0.1);border-radius:var(--rsm);font-size:14px;font-family:var(--fn);color:var(--t);background:rgba(0,0,0,0.02);outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;}
+.m-inp:focus,.m-sel:focus,.m-ta:focus{border-color:var(--bl);box-shadow:0 0 0 4px rgba(0,113,227,0.1);}
+.m-ta{resize:vertical;min-height:86px;line-height:1.6;}
+.m-footer{display:flex;gap:10px;margin-top:22px;}
+.m-btn{flex:1;padding:12px;border-radius:var(--rsm);font-size:14px;font-weight:600;font-family:var(--fn);cursor:pointer;border:none;transition:all .2s var(--ease);}
+.m-cancel{background:rgba(0,0,0,0.06);color:var(--t);}
+.m-cancel:hover{background:rgba(0,0,0,0.1);}
+.m-confirm{background:linear-gradient(135deg,#0071e3,#42a5f5);color:#fff;box-shadow:0 4px 16px rgba(0,113,227,.35);}
+.m-confirm:hover{box-shadow:0 6px 24px rgba(0,113,227,.45);transform:translateY(-1px);}
+.m-confirm-red{background:linear-gradient(135deg,#ff3b30,#f87171);color:#fff;box-shadow:0 4px 14px rgba(255,59,48,.3);}
+.m-btn:active{transform:scale(0.97);}
+
+/* ── NOTIF PANEL ── */
+.np{position:fixed;top:70px;right:24px;width:310px;background:rgba(255,255,255,0.97);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.9);border-radius:var(--r);box-shadow:var(--slg);z-index:500;padding:18px;opacity:0;pointer-events:none;transform:scale(0.9) translateY(-12px);transition:all .24s var(--spring);transform-origin:top right;}
+.np.open{opacity:1;pointer-events:all;transform:scale(1) translateY(0);}
+.np-title{font-size:14px;font-weight:700;margin-bottom:13px;letter-spacing:-.02em;}
+.np-i{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,0.05);}
+.np-i:last-child{border-bottom:none;}
+.np-d{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.np-tx{font-size:12.5px;color:var(--t2);line-height:1.5;}
+.np-tm{font-size:10.5px;color:var(--t4);margin-top:2px;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px) scale(0.95);background:rgba(10,10,15,0.9);backdrop-filter:blur(16px);color:#fff;padding:11px 22px;border-radius:40px;font-size:13.5px;font-weight:500;box-shadow:0 8px 40px rgba(0,0,0,0.25);z-index:2000;opacity:0;pointer-events:none;transition:all .3s var(--spring);white-space:nowrap;border:1px solid rgba(255,255,255,0.1);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}
+
+/* ── REPORTS PAGE ── */
+.rep-card{background:var(--gs);border:1px solid var(--gb);border-radius:var(--r);padding:22px;box-shadow:var(--ssm);display:flex;align-items:center;gap:16px;margin-bottom:12px;transition:all .22s var(--ease);}
+.rep-card:hover{transform:translateX(3px);box-shadow:var(--smd);}
+.rep-icon{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.rep-title{font-size:14px;font-weight:700;}
+.rep-meta{font-size:12px;color:var(--t2);margin-top:3px;}
+.rep-size{font-size:11px;color:var(--t4);margin-top:2px;}
+.dl-btn{margin-left:auto;padding:8px 18px;border-radius:40px;border:none;font-size:12.5px;font-weight:600;font-family:var(--fn);cursor:pointer;transition:all .2s var(--spring);}
+
+/* ── GOALS PAGE ── */
+.goal-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,0.05);}
+.goal-row:last-child{border-bottom:none;}
+.g-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.g-info{flex:1;}
+.g-student{font-size:13.5px;font-weight:600;}
+.g-title{font-size:12px;color:var(--t2);margin-top:2px;}
+.g-prog{width:80px;height:5px;background:rgba(0,0,0,0.07);border-radius:3px;overflow:hidden;}
+.g-fill{height:100%;border-radius:3px;}
+.g-pct{font-size:11.5px;font-weight:700;color:var(--t3);min-width:30px;text-align:right;}
+
+/* online dot */
+.online-dot{width:7px;height:7px;border-radius:50%;background:var(--tl);display:inline-block;animation:pulse-t 2s infinite;}
+@keyframes pulse-t{0%,100%{box-shadow:0 0 0 0 rgba(0,179,122,.5)}50%{box-shadow:0 0 0 4px rgba(0,179,122,0)}}
+</style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar">
+  <div class="logo-area">
+    <div class="logo-row">
+      <div class="logo-gem">🎓</div>
+      <div><div class="logo-name">MentorOS</div><div class="logo-sub">GSFC University</div></div>
+    </div>
+  </div>
+
+  <div class="mentor-id">
+    <div class="mid-name">Prof. P. Kaur</div>
+    <div class="mid-meta">Faculty Mentor · CSE Department</div>
+    <div class="mid-chips">
+      <span class="chip-sm" style="background:var(--blb);color:var(--bl)">12 Mentees</span>
+      <span class="chip-sm" style="background:var(--tlb);color:var(--tl)">3 Alerts</span>
+    </div>
+  </div>
+
+  <div class="nav-sec">
+    <div class="nav-h">Workspace</div>
+    <div class="ni active" onclick="gotoPage('dashboard',this)"><span class="ni-icon">⊞</span> Dashboard</div>
+    <div class="ni" onclick="gotoPage('mentees',this)"><span class="ni-icon">👥</span> My Mentees <span class="ni-badge" style="background:var(--rdb);color:var(--rd)">3</span></div>
+    <div class="ni" onclick="gotoPage('analytics',this)"><span class="ni-icon">📊</span> Analytics</div>
+    <div class="ni" onclick="gotoPage('sessions',this)"><span class="ni-icon">📅</span> Sessions <span class="ni-badge" style="background:var(--blb);color:var(--bl)">2</span></div>
+    <div class="ni" onclick="gotoPage('goals',this)"><span class="ni-icon">🎯</span> Mentee Goals</div>
+    <div class="ni" onclick="gotoPage('reports',this)"><span class="ni-icon">📝</span> Reports</div>
+  </div>
+  <div class="nav-sec" style="margin-top:4px;">
+    <div class="nav-h">Support</div>
+    <div class="ni" onclick="gotoPage('messages',this)"><span class="ni-icon">💬</span> Messages <span class="ni-badge" style="background:var(--rdb);color:var(--rd)">2</span></div>
+    <div class="ni" onclick="gotoPage('settings',this)"><span class="ni-icon">⚙️</span> Settings</div>
+  </div>
+
+  <div class="sid-foot">
+    <div class="prof-card" onclick="openModal('editprofile')">
+      <div class="p-av">PK</div>
+      <div><div class="p-nm">Prof. P. Kaur</div><div class="p-rl">Faculty Mentor · CSE</div></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+
+<!-- ════════ PAGE: DASHBOARD ════════ -->
+<div class="page active" id="page-dashboard">
+  <div class="topbar">
+    <div>
+      <div class="pg-title">Good morning, <em>Prof. Kaur</em> 👋</div>
+      <div class="pg-sub">Here's what's happening with your mentees today.</div>
+    </div>
+    <div class="topbar-r">
+      <button class="pill" onclick="openModal('broadcast')">📢 Broadcast</button>
+      <div class="pill">📅 02 Apr 2026</div>
+      <div class="icon-pill" id="notifBtn" onclick="toggleNotif()">🔔<div class="ndot"></div></div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="sc"><div class="sc-glow" style="background:var(--bl)"></div><div class="sc-icon" style="background:var(--blb)">👥</div><div class="sc-num">12</div><div class="sc-lbl">Total Mentees</div><div class="sc-delta up">↑ 2 new this semester</div></div>
+    <div class="sc"><div class="sc-glow" style="background:var(--tl)"></div><div class="sc-icon" style="background:var(--tlb)">✅</div><div class="sc-num">78%</div><div class="sc-lbl">Avg Attendance</div><div class="sc-delta up">↑ 4% from last month</div></div>
+    <div class="sc"><div class="sc-glow" style="background:var(--am)"></div><div class="sc-icon" style="background:var(--amb)">⚠️</div><div class="sc-num">3</div><div class="sc-lbl">Need Attention</div><div class="sc-delta dn">↑ 1 new today</div></div>
+    <div class="sc"><div class="sc-glow" style="background:var(--rd)"></div><div class="sc-icon" style="background:var(--rdb)">📅</div><div class="sc-num">2</div><div class="sc-lbl">Sessions Today</div><div class="sc-delta nt">Next at 2:00 PM</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="col">
+      <div class="card">
+        <div class="ch"><div><div class="ct">Mentee Overview</div><div class="cs">6 of 12 · click any row for details</div></div><button class="cbtn" onclick="gotoPage('mentees',document.querySelectorAll('.ni')[1])">View all →</button></div>
+        <table class="tbl">
+          <thead><tr><th>Student</th><th>CGPA</th><th>Attend.</th><th>Progress</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr onclick="openMenteeDetail('Maitri Dalwadi','B.Tech CSE · Sem 6','8.7','91%','On Track','Python, ML, DSA','Internship → ML Engineer')">
+              <td><div class="tn">Maitri Dalwadi</div><div class="tb">B.Tech CSE · Sem 6</div></td>
+              <td><span class="tscore" style="color:var(--tl)">8.7</span></td><td><span class="tscore">91%</span></td>
+              <td><div class="prog-wrap"><div class="prog-fill" style="width:87%;background:var(--tl)"></div></div></td>
+              <td><span class="chip c-ok">● On Track</span></td>
+            </tr>
+            <tr onclick="openMenteeDetail('Rohit Sharma','B.Tech CSE · Sem 6','7.2','74%','Monitor','Communication, DSA','Improve CGPA → Software Dev')">
+              <td><div class="tn">Rohit Sharma</div><div class="tb">B.Tech CSE · Sem 6</div></td>
+              <td><span class="tscore">7.2</span></td><td><span class="tscore">74%</span></td>
+              <td><div class="prog-wrap"><div class="prog-fill" style="width:60%;background:var(--am)"></div></div></td>
+              <td><span class="chip c-warn">● Monitor</span></td>
+            </tr>
+            <tr onclick="openMenteeDetail('Priya Mehta','B.Tech CSE · Sem 4','6.1','58%','⚠ Alert','Resume Writing','Fix attendance → Data Analyst')">
+              <td><div class="tn">Priya Mehta</div><div class="tb">B.Tech CSE · Sem 4</div></td>
+              <td><span class="tscore" style="color:var(--rd)">6.1</span></td><td><span class="tscore" style="color:var(--rd)">58%</span></td>
+              <td><div class="prog-wrap"><div class="prog-fill" style="width:35%;background:var(--rd)"></div></div></td>
+              <td><span class="chip c-alert">⚠ Alert</span></td>
+            </tr>
+            <tr onclick="openMenteeDetail('Arjun Patel','B.Tech CSE · Sem 6','9.1','95%','On Track','Python, Leadership, ML','ML Cert → AI Researcher')">
+              <td><div class="tn">Arjun Patel</div><div class="tb">B.Tech CSE · Sem 6</div></td>
+              <td><span class="tscore" style="color:var(--tl)">9.1</span></td><td><span class="tscore">95%</span></td>
+              <td><div class="prog-wrap"><div class="prog-fill" style="width:94%;background:var(--tl)"></div></div></td>
+              <td><span class="chip c-ok">● On Track</span></td>
+            </tr>
+            <tr onclick="openMenteeDetail('Sneha Joshi','B.Tech CSE · Sem 4','7.8','82%','On Track','Problem Solving, Comm.','Build portfolio → Product Manager')">
+              <td><div class="tn">Sneha Joshi</div><div class="tb">B.Tech CSE · Sem 4</div></td>
+              <td><span class="tscore">7.8</span></td><td><span class="tscore">82%</span></td>
+              <td><div class="prog-wrap"><div class="prog-fill" style="width:72%;background:var(--bl)"></div></div></td>
+              <td><span class="chip c-ok">● On Track</span></td>
+            </tr>
+            <tr onclick="openMenteeDetail('Dev Khatri','B.Tech CSE · Sem 6','6.4','63%','Monitor','DSA, Problem Solving','Clear backlogs → Backend Dev')">
+              <td><div class="tn">Dev Khatri</div><div class="tb">B.Tech CSE · Sem 6</div></td>
+              <td><span class="tscore">6.4</span></td><td><span class="tscore">63%</span></td>
+              <td><div class="prog-wrap"><div class="prog-fill" style="width:42%;background:var(--am)"></div></div></td>
+              <td><span class="chip c-warn">● Monitor</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div><div class="ct">Cohort Attendance — Last 6 Months</div></div></div>
+        <div class="bchart">
+          <div class="bc"><div class="bcb" style="height:40px;background:linear-gradient(180deg,#0071e3,rgba(0,113,227,.5))"></div><div class="bcl">Oct</div></div>
+          <div class="bc"><div class="bcb" style="height:46px;background:linear-gradient(180deg,#0071e3,rgba(0,113,227,.6))"></div><div class="bcl">Nov</div></div>
+          <div class="bc"><div class="bcb" style="height:32px;background:linear-gradient(180deg,#f59e0b,rgba(245,158,11,.5))"></div><div class="bcl">Dec</div></div>
+          <div class="bc"><div class="bcb" style="height:52px;background:linear-gradient(180deg,#0071e3,rgba(0,113,227,.7))"></div><div class="bcl">Jan</div></div>
+          <div class="bc"><div class="bcb" style="height:50px;background:linear-gradient(180deg,#0071e3,rgba(0,113,227,.85))"></div><div class="bcl">Feb</div></div>
+          <div class="bc"><div class="bcb" style="height:62px;background:linear-gradient(180deg,#00b37a,rgba(0,179,122,.7))"></div><div class="bcl">Mar</div></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--t2);margin-top:11px;">Avg attendance improved <strong style="color:var(--tl)">+8%</strong> since Oct. December dip due to exams.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <div class="ch"><div><div class="ct">🚨 Early Alerts</div><div class="cs">3 alerts — 2 critical</div></div><button class="cbtn" onclick="markAllRead()">Mark all read</button></div>
+        <div class="alert-item"><div class="a-dot r" id="d1"></div><div><div class="a-body"><span class="a-who">Priya Mehta</span> missed 5 consecutive DBMS classes.</div><div class="a-when">Today · 09:12 AM</div></div></div>
+        <div class="alert-item"><div class="a-dot r" id="d2"></div><div><div class="a-body"><span class="a-who">Dev Khatri</span> scored below 40% in mid-semester exam.</div><div class="a-when">Yesterday · 06:30 PM</div></div></div>
+        <div class="alert-item"><div class="a-dot a" id="d3"></div><div><div class="a-body"><span class="a-who">Rohit Sharma</span> hasn't updated career goals in 30 days.</div><div class="a-when">2 days ago</div></div></div>
+        <div class="alert-item"><div class="a-dot t"></div><div><div class="a-body"><span class="a-who">Arjun Patel</span> completed ML Certification — milestone! 🎉</div><div class="a-when">3 days ago</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div><div class="ct">📅 Today's Sessions</div><div class="cs">2 scheduled</div></div><button class="cbtn" onclick="openModal('schedule')">+ Schedule</button></div>
+        <div class="sess-item">
+          <div class="s-time">2:00 PM</div>
+          <div class="s-bar" style="background:var(--bl)"></div>
+          <div><div class="s-nm">Maitri Dalwadi</div><div class="s-tp">Career Goal Review</div></div>
+          <button class="join-btn" onclick="openModal('join','Maitri Dalwadi','2:00 PM')">Join</button>
+        </div>
+        <div class="sess-item">
+          <div class="s-time">4:30 PM</div>
+          <div class="s-bar" style="background:var(--rd)"></div>
+          <div><div class="s-nm">Priya Mehta</div><div class="s-tp">Academic Support</div></div>
+          <button class="join-btn" onclick="openModal('join','Priya Mehta','4:30 PM')">Join</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ct" style="margin-bottom:13px;">Quick Actions</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <button class="act-btn act-p" onclick="openModal('report')">📤 Export Progress Reports</button>
+          <button class="act-btn act-s" onclick="openModal('broadcast')">✉️ Message All Mentees</button>
+          <button class="act-btn act-g" onclick="openModal('schedule')">📅 Schedule Session</button>
+          <button class="act-btn act-g" onclick="openModal('notes')">📋 Add Meeting Notes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: MENTEES ════════ -->
+<div class="page" id="page-mentees">
+  <div class="topbar">
+    <div><div class="pg-title">My <em>Mentees</em></div><div class="pg-sub">All 12 assigned students — click any row for full details</div></div>
+    <div class="topbar-r">
+      <button class="pill" onclick="openModal('report')">📤 Export</button>
+      <button class="pill" onclick="openModal('broadcast')">✉️ Message All</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div><div class="ct">All Mentees</div><div class="cs">Semester 6 & 4 · CSE</div></div></div>
+    <table class="tbl">
+      <thead><tr><th>Student</th><th>Sem</th><th>CGPA</th><th>Attendance</th><th>Progress</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="menteeTbl"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════ PAGE: ANALYTICS ════════ -->
+<div class="page" id="page-analytics">
+  <div class="topbar">
+    <div><div class="pg-title">Cohort <em>Analytics</em></div><div class="pg-sub">Performance insights across all 12 mentees</div></div>
+    <div class="topbar-r"><button class="pill" onclick="openModal('report')">📤 Export Report</button></div>
+  </div>
+  <div class="ana-hero">
+    <div style="font-size:14px;font-weight:700;margin-bottom:16px;color:var(--bl);">📊 Cohort Summary — Semester 6</div>
+    <div class="ana-grid">
+      <div class="ana-stat"><div class="ana-num" style="color:var(--bl)">12</div><div class="ana-lbl">Total Mentees</div></div>
+      <div class="ana-stat"><div class="ana-num" style="color:var(--tl)">78%</div><div class="ana-lbl">Avg Attendance</div></div>
+      <div class="ana-stat"><div class="ana-num" style="color:var(--pu)">7.9</div><div class="ana-lbl">Avg CGPA</div></div>
+      <div class="ana-stat"><div class="ana-num" style="color:var(--am)">3</div><div class="ana-lbl">At-Risk Students</div></div>
+      <div class="ana-stat"><div class="ana-num" style="color:var(--rd)">8</div><div class="ana-lbl">On Track</div></div>
+      <div class="ana-stat"><div class="ana-num" style="color:var(--tl)">1</div><div class="ana-lbl">Intern Placed</div></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="col">
+      <div class="card">
+        <div class="ch"><div><div class="ct">CGPA Distribution</div></div></div>
+        <div class="sk-row"><span class="sk-name" style="min-width:90px;">9.0 – 10.0</span><div class="sk-track"><div class="sk-fill" style="width:16%;background:linear-gradient(90deg,#00b37a,#34d399)"></div></div><span class="sk-pct">2 students</span></div>
+        <div class="sk-row"><span class="sk-name" style="min-width:90px;">8.0 – 8.9</span><div class="sk-track"><div class="sk-fill" style="width:41%;background:linear-gradient(90deg,#0071e3,#42a5f5)"></div></div><span class="sk-pct">5 students</span></div>
+        <div class="sk-row"><span class="sk-name" style="min-width:90px;">7.0 – 7.9</span><div class="sk-track"><div class="sk-fill" style="width:25%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div><span class="sk-pct">3 students</span></div>
+        <div class="sk-row"><span class="sk-name" style="min-width:90px;">Below 7.0</span><div class="sk-track"><div class="sk-fill" style="width:16%;background:linear-gradient(90deg,#ff3b30,#f87171)"></div></div><span class="sk-pct">2 students</span></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="ct">Attendance Distribution</div></div></div>
+        <div class="sk-row"><span class="sk-name" style="min-width:90px;">Above 90%</span><div class="sk-track"><div class="sk-fill" style="width:33%;background:linear-gradient(90deg,#00b37a,#34d399)"></div></div><span class="sk-pct">4 students</span></div>
+        <div class="sk-row"><span class="sk-name" style="min-width:90px;">75% – 89%</span><div class="sk-track"><div class="sk-fill" style="width:41%;background:linear-gradient(90deg,#0071e3,#42a5f5)"></div></div><span class="sk-pct">5 students</span></div>
+        <div class="sk-row"><span class="sk-name" style="min-width:90px;">60% – 74%</span><div class="sk-track"><div class="sk-fill" style="width:16%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div><span class="sk-pct">2 students</span></div>
+        <div class="sk-row"><span class="sk-name" style="min-width:90px;">Below 60%</span><div class="sk-track"><div class="sk-fill" style="width:8%;background:linear-gradient(90deg,#ff3b30,#f87171)"></div></div><span class="sk-pct">1 student</span></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="ct">Monthly Attendance Trend</div></div></div>
+        <div class="bchart">
+          <div class="bc"><div class="bcb" style="height:40px;background:linear-gradient(180deg,#0071e3,rgba(0,113,227,.5))"></div><div class="bcl">Oct</div></div>
+          <div class="bc"><div class="bcb" style="height:46px;background:linear-gradient(180deg,#0071e3,rgba(0,113,227,.6))"></div><div class="bcl">Nov</div></div>
+          <div class="bc"><div class="bcb" style="height:32px;background:linear-gradient(180deg,#f59e0b,rgba(245,158,11,.5))"></div><div class="bcl">Dec</div></div>
+          <div class="bc"><div class="bcb" style="height:52px;background:linear-gradient(180deg,#0071e3,rgba(0,113,227,.7))"></div><div class="bcl">Jan</div></div>
+          <div class="bc"><div class="bcb" style="height:50px;background:linear-gradient(180deg,#0071e3,rgba(0,113,227,.85))"></div><div class="bcl">Feb</div></div>
+          <div class="bc"><div class="bcb" style="height:62px;background:linear-gradient(180deg,#00b37a,rgba(0,179,122,.7))"></div><div class="bcl">Mar</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="ct" style="margin-bottom:14px;">⚠️ At-Risk Students</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="padding:13px;background:var(--rdb);border:1px solid rgba(255,59,48,.2);border-radius:var(--rsm);cursor:pointer;" onclick="openMenteeDetail('Priya Mehta','B.Tech CSE · Sem 4','6.1','58%','⚠ Alert','Resume Writing','Fix attendance → Data Analyst')">
+            <div style="font-size:13.5px;font-weight:700;color:var(--rd);">Priya Mehta</div>
+            <div style="font-size:12px;color:var(--t2);margin-top:3px;">Attendance: 58% · CGPA: 6.1</div>
+            <div style="font-size:11px;color:var(--rd);margin-top:4px;font-weight:600;">🔴 Missed 5 consecutive classes</div>
+          </div>
+          <div style="padding:13px;background:var(--amb);border:1px solid rgba(245,158,11,.2);border-radius:var(--rsm);cursor:pointer;" onclick="openMenteeDetail('Dev Khatri','B.Tech CSE · Sem 6','6.4','63%','Monitor','DSA, Problem Solving','Clear backlogs → Backend Dev')">
+            <div style="font-size:13.5px;font-weight:700;color:var(--am);">Dev Khatri</div>
+            <div style="font-size:12px;color:var(--t2);margin-top:3px;">Attendance: 63% · CGPA: 6.4</div>
+            <div style="font-size:11px;color:var(--am);margin-top:4px;font-weight:600;">🟡 Below 40% in mid-term</div>
+          </div>
+          <div style="padding:13px;background:var(--amb);border:1px solid rgba(245,158,11,.2);border-radius:var(--rsm);cursor:pointer;" onclick="openMenteeDetail('Rohit Sharma','B.Tech CSE · Sem 6','7.2','74%','Monitor','Communication, DSA','Improve CGPA → Software Dev')">
+            <div style="font-size:13.5px;font-weight:700;color:var(--am);">Rohit Sharma</div>
+            <div style="font-size:12px;color:var(--t2);margin-top:3px;">Attendance: 74% · CGPA: 7.2</div>
+            <div style="font-size:11px;color:var(--am);margin-top:4px;font-weight:600;">🟡 Goals not updated in 30 days</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct" style="margin-bottom:14px;">🏆 Top Performers</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--tlb);border-radius:var(--rsm);border:1px solid rgba(0,179,122,.2);">
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#00b37a,#34d399);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;">AP</div>
+            <div><div style="font-size:13.5px;font-weight:700;">Arjun Patel</div><div style="font-size:11.5px;color:var(--tl);">CGPA 9.1 · 95% Attendance</div></div>
+            <div style="margin-left:auto;font-size:18px;">🥇</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--tlb);border-radius:var(--rsm);border:1px solid rgba(0,179,122,.2);">
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;">MD</div>
+            <div><div style="font-size:13.5px;font-weight:700;">Maitri Dalwadi</div><div style="font-size:11.5px;color:var(--tl);">CGPA 8.7 · 91% Attendance</div></div>
+            <div style="margin-left:auto;font-size:18px;">🥈</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--tlb);border-radius:var(--rsm);border:1px solid rgba(0,179,122,.2);">
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#0071e3,#42a5f5);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;">SJ</div>
+            <div><div style="font-size:13.5px;font-weight:700;">Sneha Joshi</div><div style="font-size:11.5px;color:var(--tl);">CGPA 7.8 · 82% Attendance</div></div>
+            <div style="margin-left:auto;font-size:18px;">🥉</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: SESSIONS ════════ -->
+<div class="page" id="page-sessions">
+  <div class="topbar">
+    <div><div class="pg-title">My <em>Sessions</em></div><div class="pg-sub">All scheduled and past mentoring sessions</div></div>
+    <div class="topbar-r"><button class="pill" onclick="openModal('schedule')">＋ Schedule</button></div>
+  </div>
+  <div class="g2">
+    <div class="col">
+      <div class="card">
+        <div class="ch"><div><div class="ct">📅 Upcoming Sessions</div></div></div>
+        <div class="sess-card">
+          <div class="sess-date-box" style="background:var(--blb);color:var(--bl)"><div class="sdb-day">02</div><div class="sdb-mon">Apr</div></div>
+          <div class="sess-sbar" style="background:var(--bl)"></div>
+          <div class="sess-info"><div class="sess-title">Career Goal Review</div><div class="sess-meta">Maitri Dalwadi · 2:00–3:00 PM</div><span class="sess-type" style="background:var(--blb);color:var(--bl)">Career Guidance</span></div>
+          <button class="join-btn" onclick="openModal('join','Maitri Dalwadi','2:00 PM')">Join</button>
+        </div>
+        <div class="sess-card">
+          <div class="sess-date-box" style="background:var(--rdb);color:var(--rd)"><div class="sdb-day">02</div><div class="sdb-mon">Apr</div></div>
+          <div class="sess-sbar" style="background:var(--rd)"></div>
+          <div class="sess-info"><div class="sess-title">Academic Support</div><div class="sess-meta">Priya Mehta · 4:30–5:30 PM</div><span class="sess-type" style="background:var(--rdb);color:var(--rd)">Urgent Support</span></div>
+          <button class="join-btn" onclick="openModal('join','Priya Mehta','4:30 PM')">Join</button>
+        </div>
+        <div class="sess-card">
+          <div class="sess-date-box" style="background:var(--pub);color:var(--pu)"><div class="sdb-day">18</div><div class="sdb-mon">Apr</div></div>
+          <div class="sess-sbar" style="background:var(--pu)"></div>
+          <div class="sess-info"><div class="sess-title">Mid-semester Review</div><div class="sess-meta">All Mentees · 10:00–11:00 AM</div><span class="sess-type" style="background:var(--pub);color:var(--pu)">Group Session</span></div>
+          <button class="join-btn" style="background:rgba(0,0,0,0.06);color:var(--t3);box-shadow:none;" onclick="showToast('Session not yet started')">Upcoming</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="ct">🕓 Past Sessions</div></div></div>
+        <div class="sess-card">
+          <div class="sess-date-box" style="background:rgba(0,0,0,0.05);color:var(--t3)"><div class="sdb-day">20</div><div class="sdb-mon">Mar</div></div>
+          <div class="sess-sbar" style="background:var(--t4)"></div>
+          <div class="sess-info"><div class="sess-title" style="color:var(--t2)">Academic Progress Review</div><div class="sess-meta">Maitri Dalwadi · 2:00 PM</div><span class="sess-type" style="background:rgba(0,0,0,0.05);color:var(--t3)">Academic</span></div>
+          <button class="past-btn" onclick="openModal('viewnotes','Maitri Dalwadi','20 Mar 2026')">View Notes</button>
+        </div>
+        <div class="sess-card">
+          <div class="sess-date-box" style="background:rgba(0,0,0,0.05);color:var(--t3)"><div class="sdb-day">15</div><div class="sdb-mon">Mar</div></div>
+          <div class="sess-sbar" style="background:var(--t4)"></div>
+          <div class="sess-info"><div class="sess-title" style="color:var(--t2)">Well-being Check-in</div><div class="sess-meta">Dev Khatri · 3:00 PM</div><span class="sess-type" style="background:rgba(0,0,0,0.05);color:var(--t3)">Well-being</span></div>
+          <button class="past-btn" onclick="openModal('viewnotes','Dev Khatri','15 Mar 2026')">View Notes</button>
+        </div>
+        <div class="sess-card">
+          <div class="sess-date-box" style="background:rgba(0,0,0,0.05);color:var(--t3)"><div class="sdb-day">10</div><div class="sdb-mon">Mar</div></div>
+          <div class="sess-sbar" style="background:var(--t4)"></div>
+          <div class="sess-info"><div class="sess-title" style="color:var(--t2)">Career Goal Setting</div><div class="sess-meta">Rohit Sharma · 11:00 AM</div><span class="sess-type" style="background:rgba(0,0,0,0.05);color:var(--t3)">Career</span></div>
+          <button class="past-btn" onclick="openModal('viewnotes','Rohit Sharma','10 Mar 2026')">View Notes</button>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="ct" style="margin-bottom:13px;">📊 Session Stats</div>
+        <div style="display:flex;justify-content:space-around;text-align:center;margin-bottom:16px;">
+          <div><div style="font-size:24px;font-weight:700;color:var(--bl)">18</div><div style="font-size:11px;color:var(--t3)">Total Sessions</div></div>
+          <div><div style="font-size:24px;font-weight:700;color:var(--tl)">2</div><div style="font-size:11px;color:var(--t3)">This Week</div></div>
+          <div><div style="font-size:24px;font-weight:700;color:var(--am)">3</div><div style="font-size:11px;color:var(--t3)">Upcoming</div></div>
+        </div>
+        <div class="sk-row"><span class="sk-name" style="font-size:12px;">Career Guidance</span><div class="sk-track"><div class="sk-fill" style="width:44%;background:var(--bl)"></div></div><span class="sk-pct">8</span></div>
+        <div class="sk-row"><span class="sk-name" style="font-size:12px;">Academic Review</span><div class="sk-track"><div class="sk-fill" style="width:33%;background:var(--tl)"></div></div><span class="sk-pct">6</span></div>
+        <div class="sk-row"><span class="sk-name" style="font-size:12px;">Well-being</span><div class="sk-track"><div class="sk-fill" style="width:16%;background:var(--pu)"></div></div><span class="sk-pct">3</span></div>
+        <div class="sk-row"><span class="sk-name" style="font-size:12px;">Urgent Support</span><div class="sk-track"><div class="sk-fill" style="width:5%;background:var(--rd)"></div></div><span class="sk-pct">1</span></div>
+      </div>
+      <div class="card">
+        <div class="ct" style="margin-bottom:13px;">Quick Actions</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <button class="act-btn act-p" onclick="openModal('schedule')">📅 Schedule New Session</button>
+          <button class="act-btn act-s" onclick="openModal('notes')">📋 Add Meeting Notes</button>
+          <button class="act-btn act-g" onclick="openModal('broadcast')">✉️ Send Reminder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: GOALS ════════ -->
+<div class="page" id="page-goals">
+  <div class="topbar">
+    <div><div class="pg-title">Mentee <em>Goals</em></div><div class="pg-sub">Track career goals across all your mentees</div></div>
+    <div class="topbar-r"><button class="pill" onclick="showToast('Downloading goals summary…')">📤 Export</button></div>
+  </div>
+  <div class="g2">
+    <div class="col">
+      <div class="card">
+        <div class="ch"><div><div class="ct">Active Goals by Mentee</div><div class="cs">Overall completion rate: 68%</div></div></div>
+        <div class="goal-row"><div class="g-av" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">MD</div><div class="g-info"><div class="g-student">Maitri Dalwadi</div><div class="g-title">Apply for summer internship · ML Specialization</div></div><div class="g-prog"><div class="g-fill" style="width:70%;background:var(--tl)"></div></div><span class="g-pct">70%</span></div>
+        <div class="goal-row"><div class="g-av" style="background:linear-gradient(135deg,#0071e3,#42a5f5)">AP</div><div class="g-info"><div class="g-student">Arjun Patel</div><div class="g-title">ML Certification · Research Paper</div></div><div class="g-prog"><div class="g-fill" style="width:88%;background:var(--tl)"></div></div><span class="g-pct">88%</span></div>
+        <div class="goal-row"><div class="g-av" style="background:linear-gradient(135deg,#0071e3,#00b37a)">SJ</div><div class="g-info"><div class="g-student">Sneha Joshi</div><div class="g-title">Build portfolio · Product Management course</div></div><div class="g-prog"><div class="g-fill" style="width:55%;background:var(--bl)"></div></div><span class="g-pct">55%</span></div>
+        <div class="goal-row"><div class="g-av" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">RS</div><div class="g-info"><div class="g-student">Rohit Sharma</div><div class="g-title">Improve CGPA to 8.0 · DSA practice</div></div><div class="g-prog"><div class="g-fill" style="width:40%;background:var(--am)"></div></div><span class="g-pct">40%</span></div>
+        <div class="goal-row"><div class="g-av" style="background:linear-gradient(135deg,#ff3b30,#f87171)">PM</div><div class="g-info"><div class="g-student">Priya Mehta</div><div class="g-title">Improve attendance · Update resume</div></div><div class="g-prog"><div class="g-fill" style="width:20%;background:var(--rd)"></div></div><span class="g-pct">20%</span></div>
+        <div class="goal-row"><div class="g-av" style="background:linear-gradient(135deg,#7c3aed,#0071e3)">DK</div><div class="g-info"><div class="g-student">Dev Khatri</div><div class="g-title">Clear backlogs · Backend project</div></div><div class="g-prog"><div class="g-fill" style="width:30%;background:var(--am)"></div></div><span class="g-pct">30%</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="ct" style="margin-bottom:14px;">📈 Goal Completion Stats</div>
+        <div style="text-align:center;padding:20px 0;">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(0,0,0,0.07)" stroke-width="9"/>
+            <circle cx="55" cy="55" r="46" fill="none" stroke="url(#gg)" stroke-width="9" stroke-dasharray="289" stroke-dashoffset="93" stroke-linecap="round" transform="rotate(-90 55 55)"/>
+            <defs><linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0071e3"/><stop offset="100%" stop-color="#00b37a"/></linearGradient></defs>
+            <text x="55" y="51" text-anchor="middle" font-size="18" font-weight="700" fill="#0a0a0f">68%</text>
+            <text x="55" y="65" text-anchor="middle" font-size="9" fill="#9999aa">completion</text>
+          </svg>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;">
+          <div style="text-align:center;"><div style="font-size:20px;font-weight:700;color:var(--tl)">14</div><div style="font-size:11px;color:var(--t3)">Completed</div></div>
+          <div style="text-align:center;"><div style="font-size:20px;font-weight:700;color:var(--bl)">18</div><div style="font-size:11px;color:var(--t3)">Active</div></div>
+          <div style="text-align:center;"><div style="font-size:20px;font-weight:700;color:var(--t4)">9</div><div style="font-size:11px;color:var(--t3)">Pending</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct" style="margin-bottom:13px;">⚠️ Goals Needing Attention</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <div style="padding:12px;background:var(--rdb);border-radius:var(--rsm);font-size:13px;color:var(--rd);font-weight:600;cursor:pointer;" onclick="openMenteeDetail('Priya Mehta','B.Tech CSE · Sem 4','6.1','58%','⚠ Alert','Resume Writing','Fix attendance → Data Analyst')">Priya Mehta — Goals stalled for 14 days →</div>
+          <div style="padding:12px;background:var(--amb);border-radius:var(--rsm);font-size:13px;color:var(--am);font-weight:600;cursor:pointer;" onclick="openMenteeDetail('Rohit Sharma','B.Tech CSE · Sem 6','7.2','74%','Monitor','Communication, DSA','Improve CGPA → Software Dev')">Rohit Sharma — Goals not updated in 30 days →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: REPORTS ════════ -->
+<div class="page" id="page-reports">
+  <div class="topbar">
+    <div><div class="pg-title">Progress <em>Reports</em></div><div class="pg-sub">Generate and download mentee reports</div></div>
+    <div class="topbar-r"><button class="pill act-p" style="color:#fff;background:linear-gradient(135deg,#0071e3,#42a5f5);border:none;box-shadow:0 4px 14px rgba(0,113,227,.3);" onclick="openModal('report')">＋ Generate Report</button></div>
+  </div>
+  <div class="g2">
+    <div class="col">
+      <div class="card">
+        <div class="ch"><div><div class="ct">Recent Reports</div></div></div>
+        <div class="rep-card"><div class="rep-icon" style="background:var(--rdb)">📊</div><div><div class="rep-title">Semester 6 Cohort Report</div><div class="rep-meta">All 12 mentees · Full attendance + CGPA</div><div class="rep-size">Generated: 01 Apr 2026</div></div><button class="dl-btn" style="background:var(--blb);color:var(--bl);" onclick="showToast('Downloading Semester 6 Cohort Report…')">📥 Download</button></div>
+        <div class="rep-card"><div class="rep-icon" style="background:var(--rdb)">⚠️</div><div><div class="rep-title">At-Risk Students Report</div><div class="rep-meta">Priya Mehta, Dev Khatri, Rohit Sharma</div><div class="rep-size">Generated: 28 Mar 2026</div></div><button class="dl-btn" style="background:var(--rdb);color:var(--rd);" onclick="showToast('Downloading At-Risk Students Report…')">📥 Download</button></div>
+        <div class="rep-card"><div class="rep-icon" style="background:var(--tlb)">🎯</div><div><div class="rep-title">Career Goals Progress</div><div class="rep-meta">All mentees · Goal completion summary</div><div class="rep-size">Generated: 25 Mar 2026</div></div><button class="dl-btn" style="background:var(--tlb);color:var(--tl);" onclick="showToast('Downloading Career Goals Report…')">📥 Download</button></div>
+        <div class="rep-card"><div class="rep-icon" style="background:var(--pub)">📅</div><div><div class="rep-title">Session History Report</div><div class="rep-meta">All sessions · Jan–Mar 2026</div><div class="rep-size">Generated: 20 Mar 2026</div></div><button class="dl-btn" style="background:var(--pub);color:var(--pu);" onclick="showToast('Downloading Session Report…')">📥 Download</button></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="ct" style="margin-bottom:14px;">⚡ Quick Generate</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <button class="act-btn act-p" onclick="openModal('report')">📊 Full Cohort Report</button>
+          <button class="act-btn act-s" onclick="openModal('report')">⚠️ At-Risk Students Report</button>
+          <button class="act-btn act-g" onclick="openModal('report')">🎯 Goals Summary Report</button>
+          <button class="act-btn act-g" onclick="openModal('report')">📅 Session History</button>
+          <button class="act-btn act-g" onclick="openModal('report')">📈 Attendance Trends</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct" style="margin-bottom:13px;">📋 Report Stats</div>
+        <div class="detail-row"><span class="dk">Total reports generated</span><span class="dv" style="color:var(--bl)">12</span></div>
+        <div class="detail-row"><span class="dk">Last generated</span><span class="dv">01 Apr 2026</span></div>
+        <div class="detail-row"><span class="dk">Most exported format</span><span class="dv">PDF</span></div>
+        <div class="detail-row"><span class="dk">Shared with admin</span><span class="dv" style="color:var(--tl)">4 reports</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: MESSAGES ════════ -->
+<div class="page" id="page-messages">
+  <div class="topbar" style="margin-bottom:16px;"><div><div class="pg-title">My <em>Messages</em></div><div class="pg-sub">Chat with mentees and university admin</div></div></div>
+  <div class="msg-layout">
+    <div class="msg-list">
+      <div class="msg-list-head">Conversations</div>
+      <div class="msg-item active" onclick="selectChat(this,'MD','Maitri Dalwadi','Student · Sem 6','them')">
+        <div class="mi-av" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">MD</div>
+        <div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;"><div class="mi-name">Maitri Dalwadi</div><div class="mi-time">10:30</div></div><div class="mi-prev">See you at 2 PM today!</div></div>
+        <div class="mi-unread"></div>
+      </div>
+      <div class="msg-item" onclick="selectChat(this,'PM','Priya Mehta','Student · Sem 4 ⚠','them2')">
+        <div class="mi-av" style="background:linear-gradient(135deg,#ff3b30,#f87171)">PM</div>
+        <div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;"><div class="mi-name">Priya Mehta</div><div class="mi-time">9:00</div></div><div class="mi-prev">I'm sorry Prof, will attend…</div></div>
+        <div class="mi-unread"></div>
+      </div>
+      <div class="msg-item" onclick="selectChat(this,'AP','Arjun Patel','Student · Sem 6','them3')">
+        <div class="mi-av" style="background:linear-gradient(135deg,#0071e3,#42a5f5)">AP</div>
+        <div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;"><div class="mi-name">Arjun Patel</div><div class="mi-time">Yesterday</div></div><div class="mi-prev">I got the ML certificate! 🎉</div></div>
+      </div>
+      <div class="msg-item" onclick="selectChat(this,'AD','Admin Office','University Admin','admin')">
+        <div class="mi-av" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">AD</div>
+        <div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;"><div class="mi-name">Admin Office</div><div class="mi-time">Mon</div></div><div class="mi-prev">Please submit mentor reports</div></div>
+      </div>
+    </div>
+    <div class="msg-chat">
+      <div class="chat-head">
+        <div class="chat-av" id="chatAv" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">MD</div>
+        <div><div class="chat-name" id="chatName">Maitri Dalwadi</div><div class="chat-status" id="chatStatus">🟢 Student · Sem 6</div></div>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="bubble-time">Today</div>
+        <div class="bubble them">Good morning Prof. Kaur! I've updated my career goals and added two new short-term ones before our 2 PM session.</div>
+        <div class="bubble me">That's great Maitri! Looking forward to reviewing them. Don't forget to bring your updated resume too.</div>
+        <div class="bubble them">Will do! See you at 2 PM today! 🙏</div>
+        <div class="bubble me">See you then. Keep up the excellent work! 😊</div>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-inp" id="chatInp" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="send-btn" onclick="sendMsg()">↑</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: SETTINGS ════════ -->
+<div class="page" id="page-settings">
+  <div class="topbar"><div><div class="pg-title">My <em>Settings</em></div><div class="pg-sub">Manage your profile and preferences</div></div><div class="topbar-r"><button class="pill" onclick="showToast('Settings saved ✓')">Save Changes</button></div></div>
+  <div style="max-width:680px;">
+    <div style="margin-bottom:28px;">
+      <div class="settings-title">Profile</div>
+      <div class="setting-row"><div class="sr-left"><div class="sr-icon" style="background:var(--blb)">👤</div><div><div class="sr-label">Full Name</div><div class="sr-sub">Prof. P. Kaur</div></div></div><button class="join-btn" style="font-size:12px;padding:7px 14px;" onclick="openModal('editprofile')">Edit</button></div>
+      <div class="setting-row"><div class="sr-left"><div class="sr-icon" style="background:var(--tlb)">✉️</div><div><div class="sr-label">Email</div><div class="sr-sub">p.kaur@gsfc.edu</div></div></div><button class="join-btn" style="font-size:12px;padding:7px 14px;" onclick="showToast('Email change request sent')">Change</button></div>
+      <div class="setting-row"><div class="sr-left"><div class="sr-icon" style="background:var(--amb)">🏛️</div><div><div class="sr-label">Department</div><div class="sr-sub">Computer Science & Engineering</div></div></div><button class="join-btn" style="font-size:12px;padding:7px 14px;" onclick="showToast('Contact admin to update department')">View</button></div>
+      <div class="setting-row"><div class="sr-left"><div class="sr-icon" style="background:var(--pub)">🔒</div><div><div class="sr-label">Password</div><div class="sr-sub">Last changed 2 months ago</div></div></div><button class="join-btn" style="font-size:12px;padding:7px 14px;" onclick="openModal('changepw')">Change</button></div>
+    </div>
+    <div style="margin-bottom:28px;">
+      <div class="settings-title">Notifications</div>
+      <div class="setting-row"><div class="sr-left"><div class="sr-icon" style="background:var(--rdb)">🚨</div><div><div class="sr-label">Early Alert Notifications</div><div class="sr-sub">Receive alerts for at-risk mentees</div></div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="setting-row"><div class="sr-left"><div class="sr-icon" style="background:var(--blb)">📅</div><div><div class="sr-label">Session Reminders</div><div class="sr-sub">30 min before each session</div></div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="setting-row"><div class="sr-left"><div class="sr-icon" style="background:var(--tlb)">💬</div><div><div class="sr-label">New Messages</div><div class="sr-sub">Notify when mentees send messages</div></div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="setting-row"><div class="sr-left"><div class="sr-icon" style="background:var(--amb)">📊</div><div><div class="sr-label">Weekly Summary</div><div class="sr-sub">Weekly cohort performance digest</div></div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+    </div>
+    <div style="margin-bottom:28px;">
+      <div class="settings-title">Preferences</div>
+      <div class="setting-row"><div class="sr-left"><div class="sr-icon" style="background:var(--blb)">🌐</div><div><div class="sr-label">Language</div></div></div><select class="sr-select"><option>English</option><option>Hindi</option><option>Gujarati</option></select></div>
+      <div class="setting-row"><div class="sr-left"><div class="sr-icon" style="background:rgba(0,0,0,0.06)">🎨</div><div><div class="sr-label">Theme</div></div></div><select class="sr-select"><option>Light (Default)</option><option>Dark</option><option>System</option></select></div>
+    </div>
+    <div>
+      <div class="settings-title">Account</div>
+      <div class="setting-row" style="cursor:pointer;" onclick="showToast('Exporting all mentee data…')"><div class="sr-left"><div class="sr-icon" style="background:var(--tlb)">📥</div><div><div class="sr-label">Export All Data</div><div class="sr-sub">Download complete mentee records</div></div></div><div style="color:var(--t4);font-size:18px;">›</div></div>
+      <div class="setting-row" style="cursor:pointer;" onclick="if(confirm('Log out?'))window.location.href='login.html'"><div class="sr-left"><div class="sr-icon" style="background:var(--rdb)">🚪</div><div><div class="sr-label" style="color:var(--rd)">Log Out</div><div class="sr-sub">Sign out of MentorOS</div></div></div><div style="color:var(--t4);font-size:18px;">›</div></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- NOTIF PANEL -->
+<div class="np" id="np">
+  <div class="np-title">Notifications</div>
+  <div class="np-i"><div class="np-d" style="background:var(--rd)"></div><div><div class="np-tx"><strong>Priya Mehta</strong> missed 5 consecutive classes.</div><div class="np-tm">Today, 9:12 AM</div></div></div>
+  <div class="np-i"><div class="np-d" style="background:var(--rd)"></div><div><div class="np-tx"><strong>Dev Khatri</strong> scored below 40% in exam.</div><div class="np-tm">Yesterday</div></div></div>
+  <div class="np-i"><div class="np-d" style="background:var(--tl)"></div><div><div class="np-tx"><strong>Arjun Patel</strong> earned ML Certificate 🎉</div><div class="np-tm">3 days ago</div></div></div>
+  <div class="np-i"><div class="np-d" style="background:var(--am)"></div><div><div class="np-tx">Admin requesting Semester 6 report by Friday.</div><div class="np-tm">4 days ago</div></div></div>
+</div>
+
+<!-- MODAL -->
+<div class="m-overlay" id="modal" onclick="overlayClose(event)">
+  <div class="m-box">
+    <button class="m-close" onclick="closeModal()">✕</button>
+    <div class="m-title" id="mtitle"></div>
+    <div class="m-sub" id="msub"></div>
+    <div id="mbody"></div>
+    <div class="m-footer" id="mfooter"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── All mentee data ──
+const mentees = [
+  {initials:'MD',name:'Maitri Dalwadi',branch:'B.Tech CSE',sem:'6',cgpa:'8.7',attend:'91%',prog:87,status:'ok',color:'linear-gradient(135deg,#7c3aed,#a78bfa)',skills:'Python, ML, DSA',goals:'Internship → ML Engineer'},
+  {initials:'AP',name:'Arjun Patel',branch:'B.Tech CSE',sem:'6',cgpa:'9.1',attend:'95%',prog:94,status:'ok',color:'linear-gradient(135deg,#0071e3,#42a5f5)',skills:'Python, Leadership, ML',goals:'ML Cert → AI Researcher'},
+  {initials:'SJ',name:'Sneha Joshi',branch:'B.Tech CSE',sem:'4',cgpa:'7.8',attend:'82%',prog:72,status:'ok',color:'linear-gradient(135deg,#0071e3,#00b37a)',skills:'Problem Solving, Communication',goals:'Portfolio → Product Manager'},
+  {initials:'RS',name:'Rohit Sharma',branch:'B.Tech CSE',sem:'6',cgpa:'7.2',attend:'74%',prog:60,status:'warn',color:'linear-gradient(135deg,#f59e0b,#fbbf24)',skills:'Communication, DSA',goals:'Improve CGPA → Software Dev'},
+  {initials:'DK',name:'Dev Khatri',branch:'B.Tech CSE',sem:'6',cgpa:'6.4',attend:'63%',prog:42,status:'warn',color:'linear-gradient(135deg,#7c3aed,#0071e3)',skills:'DSA, Problem Solving',goals:'Clear backlogs → Backend Dev'},
+  {initials:'PM',name:'Priya Mehta',branch:'B.Tech CSE',sem:'4',cgpa:'6.1',attend:'58%',prog:35,status:'alert',color:'linear-gradient(135deg,#ff3b30,#f87171)',skills:'Resume Writing',goals:'Fix attendance → Data Analyst'},
+  {initials:'AK',name:'Ankit Kumar',branch:'B.Tech CSE',sem:'6',cgpa:'8.0',attend:'88%',prog:80,status:'ok',color:'linear-gradient(135deg,#00b37a,#34d399)',skills:'Java, DBMS',goals:'Backend Dev role'},
+  {initials:'NP',name:'Nisha Patel',branch:'B.Tech CSE',sem:'4',cgpa:'7.5',attend:'80%',prog:65,status:'ok',color:'linear-gradient(135deg,#ec4899,#a78bfa)',skills:'Python, Communication',goals:'UI/UX Design role'},
+  {initials:'VT',name:'Vishal Trivedi',branch:'B.Tech CSE',sem:'6',cgpa:'7.1',attend:'72%',prog:55,status:'warn',color:'linear-gradient(135deg,#f59e0b,#ff3b30)',skills:'C++, DSA',goals:'Placement at MNC'},
+  {initials:'KS',name:'Komal Shah',branch:'B.Tech CSE',sem:'4',cgpa:'8.2',attend:'86%',prog:78,status:'ok',color:'linear-gradient(135deg,#0071e3,#7c3aed)',skills:'Python, ML',goals:'Data Scientist role'},
+  {initials:'RV',name:'Raj Verma',branch:'B.Tech CSE',sem:'6',cgpa:'6.8',attend:'68%',prog:48,status:'warn',color:'linear-gradient(135deg,#am,#rd)'.replace('am','f59e0b').replace('rd','ff3b30'),skills:'JavaScript, React',goals:'Frontend Developer'},
+  {initials:'PS',name:'Pooja Singh',branch:'B.Tech CSE',sem:'4',cgpa:'8.5',attend:'90%',prog:85,status:'ok',color:'linear-gradient(135deg,#00b37a,#0071e3)',skills:'Python, AI',goals:'AI/ML Engineer'},
+];
+
+function buildMenteeTable() {
+  const tbody = document.getElementById('menteeTbl');
+  if (!tbody) return;
+  tbody.innerHTML = mentees.map(m => {
+    const chipClass = m.status === 'ok' ? 'c-ok' : m.status === 'warn' ? 'c-warn' : 'c-alert';
+    const chipLabel = m.status === 'ok' ? '● On Track' : m.status === 'warn' ? '● Monitor' : '⚠ Alert';
+    const barColor = m.status === 'ok' ? 'var(--tl)' : m.status === 'warn' ? 'var(--am)' : 'var(--rd)';
+    return `<tr onclick="openMenteeDetail('${m.name}','${m.branch} · Sem ${m.sem}','${m.cgpa}','${m.attend}','${chipLabel}','${m.skills}','${m.goals}')">
+      <td><div style="display:flex;align-items:center;gap:10px;"><div style="width:30px;height:30px;border-radius:50%;background:${m.color};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;">${m.initials}</div><div><div class="tn">${m.name}</div><div class="tb">${m.branch} · Sem ${m.sem}</div></div></div></td>
+      <td><span class="tscore">${m.sem}</span></td>
+      <td><span class="tscore" style="color:${m.status==='alert'?'var(--rd)':m.status==='warn'?'var(--am)':'var(--tl)'}">${m.cgpa}</span></td>
+      <td><span class="tscore">${m.attend}</span></td>
+      <td><div class="prog-wrap"><div class="prog-fill" style="width:${m.prog}%;background:${barColor}"></div></div></td>
+      <td><span class="chip ${chipClass}">${chipLabel}</span></td>
+      <td><button class="join-btn" style="font-size:11.5px;padding:6px 12px;" onclick="event.stopPropagation();openModal('schedule')">Session</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Page navigation ──
+function gotoPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.querySelector('.main').scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'mentees') buildMenteeTable();
+}
+
+// ── Toast ──
+let toastT;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── Notif ──
+function toggleNotif() { document.getElementById('np').classList.toggle('open'); }
+document.addEventListener('click', e => {
+  const btn = document.getElementById('notifBtn');
+  const panel = document.getElementById('np');
+  if (btn && !btn.contains(e.target) && !panel.contains(e.target)) panel.classList.remove('open');
+});
+
+// ── Mark alerts read ──
+function markAllRead() {
+  ['d1','d2','d3'].forEach(id => {
+    const d = document.getElementById(id);
+    if (d) { d.style.background = '#c4c4cc'; d.style.boxShadow = 'none'; }
+  });
+  document.querySelector('.ndot').style.display = 'none';
+  showToast('All alerts marked as read ✓');
+}
+
+// ── Mentee detail modal ──
+function openMenteeDetail(name, branch, cgpa, attend, status, skills, goals) {
+  setModal(name, branch,
+    `<div class="detail-row"><span class="dk">Branch</span><span class="dv">${branch}</span></div>
+     <div class="detail-row"><span class="dk">CGPA</span><span class="dv">${cgpa}</span></div>
+     <div class="detail-row"><span class="dk">Attendance</span><span class="dv">${attend}</span></div>
+     <div class="detail-row"><span class="dk">Status</span><span class="dv">${status}</span></div>
+     <div class="detail-row"><span class="dk">Skills</span><span class="dv" style="font-size:12px;font-weight:500">${skills}</span></div>
+     <div class="detail-row"><span class="dk">Goals</span><span class="dv" style="font-size:12px;font-weight:500">${goals}</span></div>`,
+    `<button class="m-btn m-cancel" onclick="closeModal()">Close</button>
+     <button class="m-btn m-confirm" onclick="closeModal();setTimeout(()=>openModal('schedule'),380)">Schedule Session</button>`
+  );
+}
+
+// ── Chat ──
+const chatMessages = {
+  them: `<div class="bubble-time">Today</div><div class="bubble them">Good morning Prof. Kaur! I've updated my career goals before our 2 PM session.</div><div class="bubble me">That's great Maitri! Looking forward to reviewing them. Bring your resume too.</div><div class="bubble them">Will do! See you at 2 PM! 🙏</div><div class="bubble me">See you then. Keep up the excellent work! 😊</div>`,
+  them2: `<div class="bubble-time">Today</div><div class="bubble them">Good morning Prof. I'm sorry for missing classes. I'll attend all from now on 🙏</div><div class="bubble me">Priya, I'm glad you reached out. Let's discuss this in our 4:30 PM session today. Please attend — it's important.</div><div class="bubble them">Yes Prof, I'll be there. Thank you for the support.</div>`,
+  them3: `<div class="bubble-time">Yesterday</div><div class="bubble them">Prof. Kaur! I just received my ML Certification from Coursera! 🎉🎓</div><div class="bubble me">Congratulations Arjun! That's a fantastic achievement. This will definitely strengthen your profile for FAANG applications!</div><div class="bubble them">Thank you so much! Your guidance made a huge difference 🙏</div>`,
+  admin: `<div class="bubble-time">Monday</div><div class="bubble them">Dear Prof. Kaur, please submit the Semester 6 mentee progress reports by Friday April 5th for the faculty review meeting.</div><div class="bubble me">Understood, I'll have the reports ready by Thursday. Thank you for the reminder.</div>`,
+};
+
+function selectChat(el, initials, name, role, key) {
+  document.querySelectorAll('.msg-item').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('chatAv').textContent = initials;
+  document.getElementById('chatName').textContent = name;
+  document.getElementById('chatStatus').textContent = '🟢 ' + role;
+  document.getElementById('chatBody').innerHTML = chatMessages[key] || chatMessages.them;
+}
+
+function sendMsg() {
+  const inp = document.getElementById('chatInp');
+  const val = inp.value.trim();
+  if (!val) return;
+  const body = document.getElementById('chatBody');
+  const div = document.createElement('div');
+  div.className = 'bubble me';
+  div.textContent = val;
+  body.appendChild(div);
+  inp.value = '';
+  body.scrollTop = body.scrollHeight;
+  setTimeout(() => {
+    const rep = document.createElement('div');
+    rep.className = 'bubble them';
+    rep.textContent = 'Thank you Prof. Kaur! I\'ll get back to you on this. 😊';
+    body.appendChild(rep);
+    body.scrollTop = body.scrollHeight;
+  }, 1200);
+}
+
+// ── Modals ──
+function openModal(type, a, b) {
+  const configs = {
+    schedule: ['Schedule a Session', 'Set up a new mentoring session.',
+      `<div class="m-row"><div class="m-lbl">Mentee</div><select class="m-sel"><option>Maitri Dalwadi</option><option>Rohit Sharma</option><option>Priya Mehta</option><option>Arjun Patel</option><option>Sneha Joshi</option><option>Dev Khatri</option><option>All Mentees (Group)</option></select></div>
+       <div class="m-row"><div class="m-lbl">Date & Time</div><input class="m-inp" type="datetime-local"></div>
+       <div class="m-row"><div class="m-lbl">Session Type</div><select class="m-sel"><option>Career Goal Review</option><option>Academic Support</option><option>Well-being Check-in</option><option>General Mentoring</option><option>Urgent Support</option></select></div>
+       <div class="m-row"><div class="m-lbl">Agenda / Notes</div><textarea class="m-ta" placeholder="What will you discuss?"></textarea></div>`,
+      `<button class="m-btn m-cancel" onclick="closeModal()">Cancel</button><button class="m-btn m-confirm" onclick="closeModal();showToast('Session scheduled successfully ✓')">Schedule</button>`],
+    report: ['Export Progress Report', 'Choose format and scope for the export.',
+      `<div class="m-row"><div class="m-lbl">Report For</div><select class="m-sel"><option>All Mentees</option><option>Maitri Dalwadi</option><option>Rohit Sharma</option><option>Priya Mehta</option><option>Arjun Patel</option><option>At-Risk Students Only</option></select></div>
+       <div class="m-row"><div class="m-lbl">Format</div><select class="m-sel"><option>PDF</option><option>Excel (.xlsx)</option><option>CSV</option></select></div>
+       <div class="m-row"><div class="m-lbl">Include</div><select class="m-sel"><option>Full Report (Attendance + CGPA + Goals)</option><option>Attendance Only</option><option>Academic Performance Only</option><option>Goals Progress Only</option></select></div>`,
+      `<button class="m-btn m-cancel" onclick="closeModal()">Cancel</button><button class="m-btn m-confirm" onclick="closeModal();showToast('Report exported successfully 📄')">Export</button>`],
+    broadcast: ['Message All Mentees', 'Send a broadcast message to your cohort.',
+      `<div class="m-row"><div class="m-lbl">Send To</div><select class="m-sel"><option>All 12 Mentees</option><option>At-Risk Students Only</option><option>Semester 6 Only</option><option>Semester 4 Only</option></select></div>
+       <div class="m-row"><div class="m-lbl">Subject</div><input class="m-inp" type="text" placeholder="e.g. Upcoming session reminder"></div>
+       <div class="m-row"><div class="m-lbl">Message</div><textarea class="m-ta" style="min-height:110px" placeholder="Type your message here…"></textarea></div>`,
+      `<button class="m-btn m-cancel" onclick="closeModal()">Cancel</button><button class="m-btn m-confirm" onclick="closeModal();showToast('Message sent to all mentees ✉️')">Send Message</button>`],
+    notes: ['Add Meeting Notes', 'Record observations from your latest session.',
+      `<div class="m-row"><div class="m-lbl">Mentee</div><select class="m-sel"><option>Maitri Dalwadi</option><option>Rohit Sharma</option><option>Priya Mehta</option><option>Arjun Patel</option><option>Sneha Joshi</option><option>Dev Khatri</option></select></div>
+       <div class="m-row"><div class="m-lbl">Session Date</div><input class="m-inp" type="date"></div>
+       <div class="m-row"><div class="m-lbl">Session Type</div><select class="m-sel"><option>Career Goal Review</option><option>Academic Support</option><option>Well-being Check-in</option></select></div>
+       <div class="m-row"><div class="m-lbl">Notes</div><textarea class="m-ta" style="min-height:110px" placeholder="Key points, concerns, action items…"></textarea></div>`,
+      `<button class="m-btn m-cancel" onclick="closeModal()">Cancel</button><button class="m-btn m-confirm" onclick="closeModal();showToast('Meeting notes saved ✓')">Save Notes</button>`],
+    editprofile: ['Edit Profile', 'Update your faculty profile information.',
+      `<div class="m-row"><div class="m-lbl">Full Name</div><input class="m-inp" type="text" value="Prof. P. Kaur"></div>
+       <div class="m-row"><div class="m-lbl">Phone Number</div><input class="m-inp" type="tel" placeholder="Office phone number"></div>
+       <div class="m-row"><div class="m-lbl">Office Hours</div><input class="m-inp" type="text" placeholder="e.g. Mon-Fri 10AM-12PM"></div>
+       <div class="m-row"><div class="m-lbl">Bio</div><textarea class="m-ta" placeholder="Brief bio for students to see…"></textarea></div>`,
+      `<button class="m-btn m-cancel" onclick="closeModal()">Cancel</button><button class="m-btn m-confirm" onclick="closeModal();showToast('Profile updated ✓')">Save Changes</button>`],
+    changepw: ['Change Password', 'Update your faculty account password.',
+      `<div class="m-row"><div class="m-lbl">Current Password</div><input class="m-inp" type="password" placeholder="Current password"></div>
+       <div class="m-row"><div class="m-lbl">New Password</div><input class="m-inp" type="password" placeholder="New password (min 8 chars)"></div>
+       <div class="m-row"><div class="m-lbl">Confirm Password</div><input class="m-inp" type="password" placeholder="Repeat new password"></div>`,
+      `<button class="m-btn m-cancel" onclick="closeModal()">Cancel</button><button class="m-btn m-confirm" onclick="closeModal();showToast('Password changed successfully ✓')">Update Password</button>`],
+  };
+
+  if (type === 'join') {
+    const slug = (a || 'session').replace(/\s/g,'-').toLowerCase();
+    setModal('Join Session', `${a} · ${b}`,
+      `<div style="background:var(--blb);border:1px solid rgba(0,113,227,.15);border-radius:var(--rsm);padding:14px 16px;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--bl);margin-bottom:5px;">📹 Secure Video Call Link</div>
+        <div style="font-size:12px;font-family:monospace;color:#004aad;">meet.gsfcuniversity.edu/mentor/${slug}-session</div>
+       </div>
+       <p style="font-size:12.5px;color:var(--t2);margin-top:8px;">Ensure your camera and mic are ready. The student has been notified.</p>`,
+      `<button class="m-btn m-cancel" onclick="closeModal()">Cancel</button><button class="m-btn m-confirm" onclick="closeModal();showToast('Joining session with ${a} 📹')">Join Now</button>`
+    );
+    return;
+  }
+
+  if (type === 'viewnotes') {
+    setModal(`Session Notes — ${a}`, `${b}`,
+      `<div style="padding:14px;background:var(--blb);border:1px solid rgba(0,113,227,.15);border-radius:var(--rsm);">
+        <div style="font-size:12px;font-weight:700;color:var(--bl);margin-bottom:6px;">${b} — ${a}</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.6;">Student showed good progress. Discussed upcoming placements and career goals. Action item: Apply to 3 companies before next session. Follow-up required on CGPA improvement plan.</div>
+       </div>`,
+      `<button class="m-btn m-confirm" style="width:100%;" onclick="closeModal()">Close</button>`
+    );
+    return;
+  }
+
+  if (configs[type]) {
+    const [title, sub, body, footer] = configs[type];
+    setModal(title, sub, body, footer);
+  }
+}
+
+function setModal(title, sub, body, footer) {
+  document.getElementById('mtitle').textContent = title;
+  document.getElementById('msub').textContent = sub;
+  document.getElementById('mbody').innerHTML = body;
+  document.getElementById('mfooter').innerHTML = footer || '';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function overlayClose(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+</script>
+</body>
+</html>
